@@ -127,7 +127,7 @@ def _print_status_1():
 
     # 60 分钟节点
     if m % 60 == 0:
-        head = f"\n{COLOR_GOLD}---AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_GREEN} - NetWork is Ok \t\t[{COLOR_LIGHT_GREEN}{COLOR_BOLD}OK{COLOR_WHITE}]\n"
+        head = f"\n{COLOR_GOLD}AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_GREEN} - NetWork is Ok \t\t[{COLOR_LIGHT_GREEN}{COLOR_BOLD}OK{COLOR_WHITE}]\n"
         body = (
             f"\tWIFI SSID:\t{COLOR_SKY_BLUE}{_get_wifi_ssid()}{COLOR_WHITE}\n"
             f"\tWLAN IP:\t{COLOR_SKY_BLUE}{_get_wlan_ip()}{COLOR_WHITE}\n"
@@ -138,24 +138,22 @@ def _print_status_1():
         )
         _custom_print(head + body)
     else:
-        # 20 40带 \n 否则为空
-        prefix = "\n" if m % 20 == 0 else ""
-        _custom_print(f"{prefix}{COLOR_GOLD}#{COLOR_GOLD}{_get_time_short_str()}{COLOR_WHITE}->{COLOR_LIGHT_GREEN}OK{COLOR_WHITE} ")
+        _custom_print(f"{COLOR_GOLD}{_get_time_short_str()}{COLOR_LIGHT_GREEN}OK{COLOR_WHITE}")
 
 def _print_status_2():
-    head = f"\n{COLOR_GOLD}---AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_RED} - No Wifi Connection {COLOR_WHITE}\t[{COLOR_LIGHT_RED}{COLOR_BOLD}ERROR{COLOR_WHITE}]\n"
+    head = f"\n{COLOR_GOLD}AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_RED} - No Wifi Connection {COLOR_WHITE}\t[{COLOR_LIGHT_RED}{COLOR_BOLD}ERROR{COLOR_WHITE}]\n"
     _custom_print(head)
 
 def _print_status_3():
-    head = f"\n{COLOR_GOLD}---AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_YELLOW} - Redirected \t\t\t[{COLOR_LIGHT_YELLOW}{COLOR_BOLD}WARING{COLOR_WHITE}]\n"
+    head = f"\n{COLOR_GOLD}AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_YELLOW} - Redirected \t\t\t[{COLOR_LIGHT_YELLOW}{COLOR_BOLD}WARING{COLOR_WHITE}]\n"
     _custom_print(head)
 
 def _print_status_4():
-    head = f"\n{COLOR_GOLD}---AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_RED} - Login Failed \t\t[{COLOR_LIGHT_RED}{COLOR_BOLD}ERROR{COLOR_WHITE}]\n"
+    head = f"\n{COLOR_GOLD}AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_RED} - Login Failed \t\t[{COLOR_LIGHT_RED}{COLOR_BOLD}ERROR{COLOR_WHITE}]\n"
     _custom_print(head)
 
 def _print_status_5(account_name):
-    head = f"\n{COLOR_GOLD}---AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_GREEN} - Logged Success \t\t[{COLOR_LIGHT_GREEN}{COLOR_BOLD}OK{COLOR_WHITE}]\n"
+    head = f"\n{COLOR_GOLD}AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_GREEN} - Logged Success \t\t[{COLOR_LIGHT_GREEN}{COLOR_BOLD}OK{COLOR_WHITE}]\n"
     body = (
         f"\tAccount:\t{COLOR_LIGHT_GREEN}{COLOR_BOLD}{account_name}{COLOR_WHITE}\n"
         f"\tWIFI SSID:\t{COLOR_SKY_BLUE}{_get_wifi_ssid()}{COLOR_WHITE}\n"
@@ -167,7 +165,7 @@ def _print_status_5(account_name):
     _custom_print(head + body)
 
 def _print_status_6():
-    head = f"\n{COLOR_GOLD}---AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_RED} - No Internet Connection {COLOR_WHITE}\t\t[{COLOR_LIGHT_RED}{COLOR_BOLD}ERROR{COLOR_WHITE}]\n"
+    head = f"\n{COLOR_GOLD}AutoLoginPy:{COLOR_WHITE}[{_get_time_str()}{COLOR_WHITE}]{COLOR_LIGHT_RED} - No Internet Connection {COLOR_WHITE}\t\t[{COLOR_LIGHT_RED}{COLOR_BOLD}ERROR{COLOR_WHITE}]\n"
     body = (
         f"\tWIFI SSID:\t{COLOR_SKY_BLUE}{_get_wifi_ssid()}{COLOR_WHITE}\n"
         f"\tWLAN IP:\t{COLOR_SKY_BLUE}{_get_wlan_ip()}{COLOR_WHITE}\n"

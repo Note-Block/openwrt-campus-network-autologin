@@ -96,6 +96,7 @@ def fetch_csrf_token(session, portal_url):
     return "wl1J9C9w6VoOAje6Hu_Nhr9h6ws="
 
 def loginFunction(username, full_id):
+    change_wlan0_mac()
     password = str(full_id)[-6:]
     
     if get_host_ip() == "10.220.10.30":

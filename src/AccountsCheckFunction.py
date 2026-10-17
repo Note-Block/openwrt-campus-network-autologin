@@ -9,7 +9,7 @@ from loginFunction import loginFunction, change_wlan0_mac
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATUS_FILE = os.path.join(BASE_DIR, '/AutologinPy/status.json')
 
-COOLDOWN_SECONDS = 12 * 60  # 被封冷却时间 12min * 60s
+COOLDOWN_SECONDS = 1 * 60  # 被封冷却时间 12min * 60s
 INIT_OFFSET = 99 * 60       # 初始偏移
 
 def sync_status(accounts):
@@ -89,7 +89,7 @@ def AccountsCheckFunction():
         if not available_phones:
             print("[ACF Debug] 所有账号均冷却")
             try:
-                os.system(f'echo "\033[1;93mACF():\033[1;31mAll Accounts is Lock\033[0m" > /dev/tty1')
+                os.system(f'echo "\033[1;93mACF():\t\033[1;31mAll Accounts is Lock\033[0m" > /dev/tty1')
             except:
                 pass
             return "NULL"
@@ -104,7 +104,7 @@ def AccountsCheckFunction():
         if not acc_detail:
             continue
 
-        trace_try_msg = f"ACF():try:Acc:\033[1;36m{acc_detail['name']}\033[1;93m,Phone:\033[1;36m{target_phone}\033[0m"
+        trace_try_msg = f"ACF():\ttry:Acc:\033[1;36m{acc_detail['name']}\033[1;93m,Phone:\033[1;36m{target_phone}\033[0m"
         print(f"[Debug Scheduler] {trace_try_msg}")
         
         try:
@@ -123,7 +123,7 @@ def AccountsCheckFunction():
             save_status(status)
             
             try:
-                os.system('echo "\033[1;93mACF():Return:\033[1;32mSuccess\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\tReturn:\033[1;32mSuccess\033[0m" > /dev/tty1')
             except:
                 pass
             return acc_detail['name']
@@ -131,7 +131,7 @@ def AccountsCheckFunction():
         elif res == -2:
             # MAC 被封
             try:
-                os.system('echo "\033[1;93mACF():Return:\033[1;31mBlacklist_Trigger_Change_MAC\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\tReturn:\033[1;31mBlacklist_Trigger_Change_MAC\033[0m" > /dev/tty1')
             except:
                 pass
             
@@ -147,7 +147,7 @@ def AccountsCheckFunction():
             print("[ACF Debug] MAC 已更改 下一个账号重试")
             
             try:
-                os.system('echo "\033[1;93mACF():\033[1;32mMAC Change Done. \033[1;93mNext Acc...\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\t\033[1;32mMAC Change Done. \033[1;93mNext Acc...\033[0m" > /dev/tty1')
             except:
                 pass
             
@@ -161,9 +161,9 @@ def AccountsCheckFunction():
             save_status(status)
             
             try:
-                os.system('echo "\033[1;93mACF():Return:\033[1;31mFail\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\tReturn:\033[1;31mFail\033[0m" > /dev/tty1')
             except:
                 pass
-            time.sleep(2)
-
+            time.sleep(1)
+            
     return "NULL"

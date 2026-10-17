@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
 ACCOUNTS = [
-    {"name": "Test1", "id": "123456202601011111", "phone": "13388888888"},
-    {"name": "Test2", "id": "654321200012302222", "phone": "13012345678"}
+    {"name": "name0", "id": "XXXXXX20010101XXXX", "phone": "133XXXXXXXX"},
+    {"name": "name1", "id": "XXXXXXXXXXXXXXXXXX", "phone": "137XXXXXXXX"}
 ]
