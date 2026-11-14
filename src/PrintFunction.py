@@ -17,13 +17,21 @@ def _custom_print(text):
     sys.stdout.write(text)
     sys.stdout.flush()
     
-    # tty1
+    # 统一控制台日志: 写入 /var/log/wrt-console.log (左屏 tail -F 显示)
     try:
-        with open('/dev/tty1', 'w', encoding='utf-8') as tty:
-            tty.write(text)
-            tty.flush()
+        with open('/var/log/wrt-console.log', 'a', encoding='utf-8') as logf:
+            logf.write(text)
+            logf.flush()
     except:
-        # 防止崩溃
+        pass
+
+    # tmux 分屏未运行时, 直接写 /dev/tty1 保持原行为
+    try:
+        if subprocess.run(['pgrep', '-x', 'tmux'], stdout=subprocess.DEVNULL).returncode != 0:
+            with open('/dev/tty1', 'w', encoding='utf-8') as tty:
+                tty.write(text)
+                tty.flush()
+    except:
         pass
 
 # 数据获取

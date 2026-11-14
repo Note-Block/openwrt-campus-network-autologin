@@ -49,7 +49,7 @@ def wait_for_network(target_host='192.168.2.50', timeout=30):
 def safe_tty_echo(msg, color_code="\033[0m"):
     try:
         clean_msg = str(msg).replace('"', '').replace("'", "").replace("(", "[").replace(")", "]")
-        os.system(f'echo "{color_code}{clean_msg}\033[0m" > /dev/tty1')
+        os.system(f'echo "{color_code}{clean_msg}\033[0m" | /usr/libexec/tty1write')
     except:
         pass
 

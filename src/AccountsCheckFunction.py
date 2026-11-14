@@ -89,7 +89,7 @@ def AccountsCheckFunction():
         if not available_phones:
             print("[ACF Debug] 所有账号均冷却")
             try:
-                os.system(f'echo "\033[1;93mACF():\t\033[1;31mAll Accounts is Lock\033[0m" > /dev/tty1')
+                os.system(f'echo "\033[1;93mACF():\t\033[1;31mAll Accounts is Lock\033[0m" | /usr/libexec/tty1write')
             except:
                 pass
             return "NULL"
@@ -108,7 +108,7 @@ def AccountsCheckFunction():
         print(f"[Debug Scheduler] {trace_try_msg}")
         
         try:
-            os.system(f'echo "\033[1;93m{trace_try_msg}\033[0m" > /dev/tty1')
+            os.system(f'echo "\033[1;93m{trace_try_msg}\033[0m" | /usr/libexec/tty1write')
         except:
             pass
 
@@ -123,7 +123,7 @@ def AccountsCheckFunction():
             save_status(status)
             
             try:
-                os.system('echo "\033[1;93mACF():\tReturn:\033[1;32mSuccess\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\tReturn:\033[1;32mSuccess\033[0m" | /usr/libexec/tty1write')
             except:
                 pass
             return acc_detail['name']
@@ -131,7 +131,7 @@ def AccountsCheckFunction():
         elif res == -2:
             # MAC 被封
             try:
-                os.system('echo "\033[1;93mACF():\tReturn:\033[1;31mBlacklist_Trigger_Change_MAC\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\tReturn:\033[1;31mBlacklist_Trigger_Change_MAC\033[0m" | /usr/libexec/tty1write')
             except:
                 pass
             
@@ -147,7 +147,7 @@ def AccountsCheckFunction():
             print("[ACF Debug] MAC 已更改 下一个账号重试")
             
             try:
-                os.system('echo "\033[1;93mACF():\t\033[1;32mMAC Change Done. \033[1;93mNext Acc...\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\t\033[1;32mMAC Change Done. \033[1;93mNext Acc...\033[0m" | /usr/libexec/tty1write')
             except:
                 pass
             
@@ -161,7 +161,7 @@ def AccountsCheckFunction():
             save_status(status)
             
             try:
-                os.system('echo "\033[1;93mACF():\tReturn:\033[1;31mFail\033[0m" > /dev/tty1')
+                os.system('echo "\033[1;93mACF():\tReturn:\033[1;31mFail\033[0m" | /usr/libexec/tty1write')
             except:
                 pass
             time.sleep(1)
